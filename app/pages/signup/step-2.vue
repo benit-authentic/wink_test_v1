@@ -57,7 +57,7 @@
                     :label="$t('signup.step2.deletePhoto')"
                     variant="ghost"
                     size="sm"
-                    color="red"
+                    color="error"
                     :disabled="!store.hasCompanyLogo"
                     @click="handleLogoDelete"
                   />

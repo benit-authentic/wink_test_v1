@@ -40,7 +40,7 @@
                     :label="$t('signup.step1.deletePhoto')"
                     variant="ghost"
                     size="sm"
-                    color="red"
+                    color="error"
                     :disabled="!store.hasProfilePhoto"
                     @click="handlePhotoDelete"
                   />

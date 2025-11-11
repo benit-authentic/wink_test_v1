@@ -2,7 +2,12 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/i18n', '@nuxt/ui', '@pinia/nuxt'],
+  modules: [
+    '@nuxtjs/i18n',
+    '@nuxt/ui',
+    '@pinia/nuxt',
+    '@nuxtjs/color-mode',
+  ],
   css: ['~/assets/css/main.css'],
   i18n: {
     defaultLocale: 'fr', // langue par défaut 

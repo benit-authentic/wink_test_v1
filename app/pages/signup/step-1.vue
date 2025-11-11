@@ -53,25 +53,25 @@
             </div>
 
             <!-- Prénom -->
-            <UFormGroup :label="$t('signup.step1.firstName')" name="firstName">
+            <UFormField :label="$t('signup.step1.firstName')" name="firstName">
               <UInput 
                 v-model="formState.firstName" 
                 size="lg"
                 placeholder="Alain"
               />
-            </UFormGroup>
+            </UFormField>
 
             <!-- Nom -->
-            <UFormGroup :label="$t('signup.step1.lastName')" name="lastName">
+            <UFormField :label="$t('signup.step1.lastName')" name="lastName">
               <UInput 
                 v-model="formState.lastName" 
                 size="lg"
                 placeholder="Provist"
               />
-            </UFormGroup>
+            </UFormField>
 
             <!-- Adresse mail (préremplie et désactivée) -->
-            <UFormGroup :label="$t('signup.step1.email')" name="email">
+            <UFormField :label="$t('signup.step1.email')" name="email">
               <UInput 
                 v-model="formState.email" 
                 type="email"
@@ -80,7 +80,7 @@
                 icon="i-heroicons-envelope"
                 placeholder="alain.provist@peugeot.com"
               />
-            </UFormGroup>
+            </UFormField>
 
             <!-- Bouton Continuer -->
             <UButton 

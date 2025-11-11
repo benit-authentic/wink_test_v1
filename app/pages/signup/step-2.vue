@@ -9,15 +9,15 @@
         <!-- Formulaire à gauche -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
           <!-- Bouton Retour -->
-          <UButton 
-            icon="i-heroicons-arrow-left"
+         <UButton 
+            icon="i-heroicons-chevron-left"
             :label="$t('signup.step2.back')"
-            variant="ghost"
-            size="sm"
-            color="gray"
-            class="mb-6"
+            variant="link"
+            color="primary"
+            size="lg"
+            class="mb-8 font-semibold text-gray-900 hover:text-blue-800"
             @click="goBack"
-          />
+        />
 
           <h2 class="text-3xl font-bold text-gray-900 mb-8">
             {{ $t('signup.step2.title') }}
@@ -70,7 +70,7 @@
             </div>
 
             <!-- Nom de l'entreprise -->
-            <UFormGroup 
+            <UFormField 
               :label="$t('signup.step2.companyName') + ' *'" 
               name="companyName"
               required
@@ -80,20 +80,20 @@
                 size="lg"
                 placeholder="Peugeot"
               />
-            </UFormGroup>
+            </UFormField>
 
             <!-- Description de l'entreprise -->
-            <UFormGroup :label="$t('signup.step2.companyDescription')" name="companyDescription">
+            <UFormField :label="$t('signup.step2.companyDescription')" name="companyDescription">
               <UTextarea 
                 v-model="formState.companyDescription" 
                 :rows="6"
                 size="lg"
                 placeholder="Peugeot est une entreprise française représentative de l'évolution du monde industriel du 20e siècle..."
               />
-            </UFormGroup>
+            </UFormField>
 
             <!-- Site internet -->
-            <UFormGroup :label="$t('signup.step2.website')" name="website">
+            <UFormField :label="$t('signup.step2.website')" name="website">
               <UInput 
                 v-model="formState.website" 
                 type="url"
@@ -104,7 +104,7 @@
                   <span class="text-gray-500 text-sm">https://</span>
                 </template>
               </UInput>
-            </UFormGroup>
+            </UFormField>
 
             <!-- Bouton Continuer -->
             <UButton 
@@ -112,7 +112,7 @@
               size="xl"
               block
               :label="$t('signup.step2.continue')"
-              class="mt-8"
+              class="mt-8 font-semibold text-gray-900 hover:text-blue-800"
               :disabled="!isFormValid"
             />
           </UForm>

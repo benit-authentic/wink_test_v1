@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "stepper": {
+      "step1": "Faisons connaissance",
+      "step2": "Créez votre espace de travail",
+      "step3": "Pour mieux vous connaître"
+    },
+    "step1": {
+      "title": "Faisons connaissance",
+      "profilePhoto": "Photo de profil",
+      "addPhoto": "Ajouter une photo",
+      "modifyPhoto": "Modifier la photo",
+      "deletePhoto": "Supprimer",
+      "fileFormat": "au format *.png ou *.jpeg max 5mo",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Adresse mail",
+      "continue": "Continuer"
+    },
+    "step2": {
+      "title": "Créez votre espace de travail",
+      "back": "Retour",
+      "companyLogo": "Logo de l'entreprise",
+      "modifyPhoto": "Modifier la photo",
+      "deletePhoto": "Supprimer",
+      "fileFormat": "au format *.png ou *.jpeg",
+      "companyName": "Nom de l'entreprise",
+      "companyDescription": "Description de l'entreprise",
+      "website": "Site internet",
+      "continue": "Continuer"
+    },
+    "preview": {
+      "workspace": "Nom de l'entreprise"
+    }
+  }
+}

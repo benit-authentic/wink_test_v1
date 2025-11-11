@@ -1,0 +1,184 @@
+<template>
+  <NuxtLayout name="default">
+    <div class="max-w-7xl mx-auto px-8 py-8">
+      <!-- Stepper -->
+      <Stepper :current-step="2" />
+
+      <!-- Grille principale : Formulaire + Prévisualisation -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+        <!-- Formulaire à gauche -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+          <!-- Bouton Retour -->
+          <UButton 
+            icon="i-heroicons-arrow-left"
+            :label="$t('signup.step2.back')"
+            variant="ghost"
+            size="sm"
+            color="gray"
+            class="mb-6"
+            @click="goBack"
+          />
+
+          <h2 class="text-3xl font-bold text-gray-900 mb-8">
+            {{ $t('signup.step2.title') }}
+          </h2>
+
+          <UForm :state="formState" @submit="onSubmit" class="space-y-6">
+            <!-- Logo de l'entreprise -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-3">
+                {{ $t('signup.step2.companyLogo') }}
+              </label>
+              
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center border-2 border-gray-200">
+                  <img 
+                    v-if="store.workspace.companyLogo" 
+                    :src="store.workspace.companyLogo" 
+                    alt="Company logo"
+                    class="w-full h-full object-cover"
+                  />
+                  <UIcon 
+                    v-else 
+                    name="i-heroicons-building-office-2" 
+                    class="w-10 h-10 text-gray-400"
+                  />
+                </div>
+                
+                <div class="flex flex-col gap-2">
+                  <UButton 
+                    icon="i-heroicons-arrow-up-tray"
+                    :label="$t('signup.step2.modifyPhoto')"
+                    variant="outline"
+                    size="sm"
+                    @click="handleLogoUpload"
+                  />
+                  <UButton 
+                    :label="$t('signup.step2.deletePhoto')"
+                    variant="ghost"
+                    size="sm"
+                    color="red"
+                    :disabled="!store.hasCompanyLogo"
+                    @click="handleLogoDelete"
+                  />
+                </div>
+              </div>
+              
+              <p class="text-xs text-gray-400 mt-2">
+                {{ $t('signup.step2.fileFormat') }}
+              </p>
+            </div>
+
+            <!-- Nom de l'entreprise -->
+            <UFormGroup 
+              :label="$t('signup.step2.companyName') + ' *'" 
+              name="companyName"
+              required
+            >
+              <UInput 
+                v-model="formState.companyName" 
+                size="lg"
+                placeholder="Peugeot"
+              />
+            </UFormGroup>
+
+            <!-- Description de l'entreprise -->
+            <UFormGroup :label="$t('signup.step2.companyDescription')" name="companyDescription">
+              <UTextarea 
+                v-model="formState.companyDescription" 
+                :rows="6"
+                size="lg"
+                placeholder="Peugeot est une entreprise française représentative de l'évolution du monde industriel du 20e siècle..."
+              />
+            </UFormGroup>
+
+            <!-- Site internet -->
+            <UFormGroup :label="$t('signup.step2.website')" name="website">
+              <UInput 
+                v-model="formState.website" 
+                type="url"
+                size="lg"
+                placeholder="peugeot.com"
+              >
+                <template #leading>
+                  <span class="text-gray-500 text-sm">https://</span>
+                </template>
+              </UInput>
+            </UFormGroup>
+
+            <!-- Bouton Continuer -->
+            <UButton 
+              type="submit"
+              size="xl"
+              block
+              :label="$t('signup.step2.continue')"
+              class="mt-8"
+              :disabled="!isFormValid"
+            />
+          </UForm>
+        </div>
+
+        <!-- Prévisualisation à droite -->
+        <div class="hidden lg:block">
+          <Preview 
+            :user-profile="store.userProfile"
+            :workspace="store.workspace"
+          />
+        </div>
+      </div>
+    </div>
+  </NuxtLayout>
+</template>
+
+<script setup lang="ts">
+import { useSignupStore } from '~/composables/useSignupStore'
+
+const store = useSignupStore()
+const router = useRouter()
+const { t } = useI18n()
+
+// État du formulaire
+const formState = reactive({
+  companyName: store.workspace.companyName || '',
+  companyDescription: store.workspace.companyDescription || '',
+  website: store.workspace.website || ''
+})
+
+// Mise à jour du store en temps réel
+watch(formState, (newValue) => {
+  store.updateWorkspace({
+    companyName: newValue.companyName,
+    companyDescription: newValue.companyDescription,
+    website: newValue.website
+  })
+}, { deep: true })
+
+// Validation du formulaire
+const isFormValid = computed(() => {
+  return formState.companyName.trim() !== ''
+})
+
+// Simulation du téléversement de logo
+const handleLogoUpload = () => {
+  // Simuler un upload avec une image de démonstration
+  const demoLogoUrl = 'https://api.dicebear.com/7.x/shapes/svg?seed=' + Date.now()
+  store.updateWorkspace({ companyLogo: demoLogoUrl })
+}
+
+const handleLogoDelete = () => {
+  store.removeCompanyLogo()
+}
+
+const goBack = () => {
+  store.setCurrentStep(1)
+  router.push('/signup/step-1')
+}
+
+const onSubmit = () => {
+  if (isFormValid.value) {
+    store.setCurrentStep(3)
+    // Navigation vers l'étape 3 (à créer ultérieurement)
+    console.log('Form submitted:', { userProfile: store.userProfile, workspace: store.workspace })
+  }
+}
+</script>

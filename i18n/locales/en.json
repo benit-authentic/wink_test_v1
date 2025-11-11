@@ -1,0 +1,36 @@
+{
+  "signup": {
+    "stepper": {
+      "step1": "Let's get to know each other",
+      "step2": "Create your workspace",
+      "step3": "To know you better"
+    },
+    "step1": {
+      "title": "Let's get to know each other",
+      "profilePhoto": "Profile photo",
+      "addPhoto": "Add a photo",
+      "modifyPhoto": "Modify photo",
+      "deletePhoto": "Delete",
+      "fileFormat": "format *.png or *.jpeg max 5mb",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "continue": "Continue"
+    },
+    "step2": {
+      "title": "Create your workspace",
+      "back": "Back",
+      "companyLogo": "Company logo",
+      "modifyPhoto": "Modify photo",
+      "deletePhoto": "Delete",
+      "fileFormat": "format *.png or *.jpeg",
+      "companyName": "Company name",
+      "companyDescription": "Company description",
+      "website": "Website",
+      "continue": "Continue"
+    },
+    "preview": {
+      "workspace": "Company name"
+    }
+  }
+}

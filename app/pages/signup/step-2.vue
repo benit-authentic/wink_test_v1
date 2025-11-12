@@ -37,8 +37,8 @@
               </label>
               
               <div class="flex items-center gap-3">
-                <!-- Logo 72px avec bordure blanche -->
-                <div class="w-[72px] h-[72px] rounded-full border-[3px] border-white shadow-md shrink-0 overflow-hidden bg-[#F9FAFB] flex items-center justify-center">
+                <!-- Logo 72px avec bordure blanche - Carré aux bords arrondis -->
+                <div class="w-[72px] h-[72px] rounded-xl border-[3px] border-white shadow-md shrink-0 overflow-hidden bg-[#F9FAFB] flex items-center justify-center">
                   <img 
                     v-if="store.workspace.companyLogo" 
                     :src="store.workspace.companyLogo" 

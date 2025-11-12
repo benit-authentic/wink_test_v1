@@ -8,8 +8,8 @@
         <div style="padding: 0px 8px;">
           <!-- Version normale (step 1) -->
           <div v-if="props.highlightMode === 'user'" class="flex items-center justify-center gap-1.5 rounded" style="padding: 4px; gap: 4px; background: #F9FAFB; border: 0.5px solid #F2F4F7; border-radius: 4px;">
-            <!-- Logo entreprise 16px -->
-            <div class="shrink-0 rounded overflow-hidden bg-white" style="width: 16px; height: 16px; box-shadow: 0px 0.666667px 2px rgba(16, 24, 40, 0.1), 0px 0.666667px 1.33333px rgba(16, 24, 40, 0.06); border-radius: 2.66667px;">
+            <!-- Logo entreprise 16px - Carré aux bords arrondis -->
+            <div class="shrink-0 overflow-hidden bg-white" style="width: 16px; height: 16px; box-shadow: 0px 0.666667px 2px rgba(16, 24, 40, 0.1), 0px 0.666667px 1.33333px rgba(16, 24, 40, 0.06); border-radius: 2.66667px;">
               <img 
                 v-if="workspace.companyLogo" 
                 :src="workspace.companyLogo"
@@ -35,8 +35,8 @@
           <!-- Version highlighted (step 2) - Position absolute avec effet loupe -->
           <div v-else class="absolute bg-[#F9FAFB] rounded flex items-center justify-center" style="width: 234.67px; height: 36px; left: -29px; top: 6px; padding: 6px; gap: 6px; border: 0.75px solid #0072FF; box-shadow: 0px 0px 0px 4px rgba(0, 114, 255, 0.24); border-radius: 6px; z-index: 10;">
             <div class="flex items-center" style="gap: 9px; width: 180.67px; height: 24px;">
-              <!-- Logo entreprise 24px (agrandi) -->
-              <div class="shrink-0 rounded overflow-hidden bg-white" style="width: 24px; height: 24px; box-shadow: 0px 0.444444px 1.33333px rgba(16, 24, 40, 0.1), 0px 0.444444px 0.888889px rgba(16, 24, 40, 0.06); border-radius: 8px;">
+              <!-- Logo entreprise 24px (agrandi) - Carré aux bords arrondis -->
+              <div class="shrink-0 overflow-hidden bg-white" style="width: 24px; height: 24px; box-shadow: 0px 0.444444px 1.33333px rgba(16, 24, 40, 0.1), 0px 0.444444px 0.888889px rgba(16, 24, 40, 0.06); border-radius: 8px;">
                 <img 
                   v-if="workspace.companyLogo" 
                   :src="workspace.companyLogo"

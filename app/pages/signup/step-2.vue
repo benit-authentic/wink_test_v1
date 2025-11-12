@@ -45,10 +45,10 @@
                   />
                 </div>
                 
-                <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2">
                   <UButton 
                     icon="i-heroicons-arrow-up-tray"
-                    :label="$t('signup.step2.modifyPhoto')"
+                    :label="store.hasCompanyLogo ? $t('signup.step2.modifyPhoto') : $t('signup.step2.addPhoto')"
                     variant="outline"
                     size="sm"
                     @click="handleLogoUpload"
@@ -71,7 +71,7 @@
 
             <!-- Nom de l'entreprise -->
             <UFormField 
-              :label="$t('signup.step2.companyName') + ' *'" 
+              :label="$t('signup.step2.companyName') " 
               name="companyName"
               required
             >
@@ -79,6 +79,7 @@
                 v-model="formState.companyName" 
                 size="lg"
                 placeholder="Peugeot"
+                class="w-full"
               />
             </UFormField>
 
@@ -89,6 +90,7 @@
                 :rows="6"
                 size="lg"
                 placeholder="Peugeot est une entreprise française représentative de l'évolution du monde industriel du 20e siècle..."
+                class="w-full"
               />
             </UFormField>
 
@@ -99,10 +101,8 @@
                 type="url"
                 size="lg"
                 placeholder="peugeot.com"
+                class="w-full"
               >
-                <template #leading>
-                  <span class="text-gray-500 text-sm">https://</span>
-                </template>
               </UInput>
             </UFormField>
 
@@ -119,7 +119,7 @@
         </div>
 
         <!-- Prévisualisation à droite -->
-        <div class="hidden lg:block">
+        <div class="hidden lg:block h-full">
           <Preview 
             :user-profile="store.userProfile"
             :workspace="store.workspace"

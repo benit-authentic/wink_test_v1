@@ -28,7 +28,7 @@
                   class="ring-4 ring-gray-100"
                 />
                 
-                <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2">
                   <UButton 
                     icon="i-heroicons-arrow-up-tray"
                     :label="store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto')"
@@ -58,6 +58,7 @@
                 v-model="formState.firstName" 
                 size="lg"
                 placeholder="Alain"
+                class="w-full"
               />
             </UFormField>
 
@@ -67,6 +68,7 @@
                 v-model="formState.lastName" 
                 size="lg"
                 placeholder="Provist"
+                class="w-full"
               />
             </UFormField>
 
@@ -79,6 +81,7 @@
                 disabled
                 icon="i-heroicons-envelope"
                 placeholder="alain.provist@peugeot.com"
+                class="w-full"
               />
             </UFormField>
 
@@ -95,7 +98,7 @@
         </div>
 
         <!-- Prévisualisation à droite -->
-        <div class="hidden lg:block">
+        <div class="hidden lg:block h-full">
           <Preview 
             :user-profile="store.userProfile"
             :workspace="store.workspace"

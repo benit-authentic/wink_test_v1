@@ -1,6 +1,6 @@
 <template>
   <div class="w-full max-w-3xl mx-auto py-8">
-    <div class="flex items-center justify-center">
+    <div class="flex items-start justify-center">
       <template v-for="(step, index) in steps" :key="step.number">
         <!-- Étape -->
         <div class="flex flex-col items-center">
@@ -23,7 +23,7 @@
         <!-- Ligne de connexion (sauf après la dernière étape) -->
         <div 
           v-if="index < steps.length - 1"
-          class="w-100 h-1 mx-4 mt-[-60px] rounded-full transition-colors duration-300"
+          class="w-100 h-1 mx-4 rounded-full transition-colors duration-300 self-start mt-[19px]"
           :class="currentStep > step.number ? 'bg-blue-500' : 'bg-gray-200'"
         ></div>
       </template>

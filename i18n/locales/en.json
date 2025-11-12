@@ -21,6 +21,7 @@
       "title": "Create your workspace",
       "back": "Back",
       "companyLogo": "Company logo",
+      "addPhoto": "Add a photo",
       "modifyPhoto": "Modify photo",
       "deletePhoto": "Delete",
       "fileFormat": "format *.png or *.jpeg",

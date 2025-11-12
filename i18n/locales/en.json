@@ -40,13 +40,54 @@
     "step3": {
       "title": "To know you better",
       "back": "Back",
+      "jobTitle": "Job Title / Position",
+      "jobTitlePlaceholder": "Marketing Director",
+      "department": "Department",
+      "departmentPlaceholder": "Choose a department",
+      "teamSize": "Team Size",
+      "teamSizePlaceholder": "Select size",
+      "usageGoals": "Usage Goals",
+      "usageGoalsHelper": "Select one or more goals",
+      "referralSource": "How did you discover WINK?",
+      "referralSourcePlaceholder": "Select a source",
+      "departments": {
+        "hr": "Human Resources",
+        "marketing": "Marketing",
+        "sales": "Sales",
+        "it": "IT",
+        "finance": "Finance",
+        "operations": "Operations",
+        "other": "Other"
+      },
+      "teamSizes": {
+        "1-5": "1-5 people",
+        "6-20": "6-20 people",
+        "21-50": "21-50 people",
+        "51-200": "51-200 people",
+        "200+": "More than 200 people"
+      },
+      "goals": {
+        "projectManagement": "Project Management",
+        "teamCommunication": "Team Communication",
+        "taskTracking": "Task Tracking",
+        "collaboration": "Collaboration",
+        "timeTracking": "Time Tracking",
+        "reporting": "Reports and Analytics"
+      },
+      "referrals": {
+        "search": "Google Search",
+        "socialMedia": "Social Media",
+        "recommendation": "Recommendation",
+        "advertisement": "Advertisement",
+        "other": "Other"
+      },
+      "finish": "Finish",
       "successTitle": "Congratulations! 🎉",
       "successMessage": "Your workspace has been successfully created. You can now start using WINK.",
       "summaryTitle": "Summary of your information",
       "personalInfo": "Personal information",
       "companyInfo": "Company information",
-      "restart": "Start over",
-      "finish": "Finish"
+      "restart": "Start over"
     },
     "preview": {
       "workspace": "Company name",

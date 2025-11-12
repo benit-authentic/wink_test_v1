@@ -5,6 +5,12 @@ export interface UserProfile {
   lastName: string
   email: string
   profilePhoto: string | null
+  // Step 3 fields
+  jobTitle: string
+  department: string
+  teamSize: string
+  usageGoals: string[]
+  referralSource: string
 }
 
 export interface Workspace {
@@ -20,7 +26,12 @@ export const useSignupStore = defineStore('signup', {
       firstName: '',
       lastName: '',
       email: '',
-      profilePhoto: null
+      profilePhoto: null,
+      jobTitle: '',
+      department: '',
+      teamSize: '',
+      usageGoals: [],
+      referralSource: ''
     } as UserProfile,
     workspace: {
       companyName: '',

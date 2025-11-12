@@ -12,16 +12,18 @@
         <div class="flex flex-col lg:flex-row lg:justify-between mt-4 gap-8 lg:gap-0">
           <!-- Formulaire à gauche - responsive -->
           <div class="w-full lg:w-[392px]">
-            <!-- Bouton Retour - custom button -->
+            <!-- Bouton Retour - Exact Figma dimensions -->
             <button
               @click="goBack"
-              class="flex items-center gap-1.5 mb-4 text-[#0072FF] hover:text-[#0060D9] transition-colors"
-              style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; line-height: 20px;"
+              class="flex items-center mb-4 hover:opacity-80 transition-opacity"
+              style="width: 60px; height: 16px; gap: 4px; filter: drop-shadow(0px 1px 2px rgba(16, 24, 40, 0.05));"
             >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              <svg style="width: 16px; height: 16px;" fill="none" stroke="#475467" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
-              {{ $t('signup.step2.back') }}
+              <span style="width: 40px; height: 16px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; line-height: 16px; color: #475467;">
+                {{ $t('signup.step2.back') }}
+              </span>
             </button>
 
             <h2 class="text-2xl font-semibold leading-8 text-[#232528] mb-6" style="font-family: 'Poppins', sans-serif;">

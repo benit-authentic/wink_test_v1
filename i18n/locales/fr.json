@@ -40,13 +40,54 @@
     "step3": {
       "title": "Pour mieux vous connaître",
       "back": "Retour",
+      "jobTitle": "Poste / Fonction",
+      "jobTitlePlaceholder": "Directeur Marketing",
+      "department": "Département",
+      "departmentPlaceholder": "Choisir un département",
+      "teamSize": "Taille de l'équipe",
+      "teamSizePlaceholder": "Sélectionner la taille",
+      "usageGoals": "Objectifs d'utilisation",
+      "usageGoalsHelper": "Sélectionnez un ou plusieurs objectifs",
+      "referralSource": "Comment avez-vous découvert WINK ?",
+      "referralSourcePlaceholder": "Sélectionner une source",
+      "departments": {
+        "hr": "Ressources Humaines",
+        "marketing": "Marketing",
+        "sales": "Ventes",
+        "it": "Informatique",
+        "finance": "Finance",
+        "operations": "Opérations",
+        "other": "Autre"
+      },
+      "teamSizes": {
+        "1-5": "1-5 personnes",
+        "6-20": "6-20 personnes",
+        "21-50": "21-50 personnes",
+        "51-200": "51-200 personnes",
+        "200+": "Plus de 200 personnes"
+      },
+      "goals": {
+        "projectManagement": "Gestion de projet",
+        "teamCommunication": "Communication d'équipe",
+        "taskTracking": "Suivi des tâches",
+        "collaboration": "Collaboration",
+        "timeTracking": "Suivi du temps",
+        "reporting": "Rapports et analyses"
+      },
+      "referrals": {
+        "search": "Recherche Google",
+        "socialMedia": "Réseaux sociaux",
+        "recommendation": "Recommandation",
+        "advertisement": "Publicité",
+        "other": "Autre"
+      },
+      "finish": "Terminer",
       "successTitle": "Félicitations ! 🎉",
       "successMessage": "Votre espace de travail a été créé avec succès. Vous pouvez maintenant commencer à utiliser WINK.",
       "summaryTitle": "Récapitulatif de vos informations",
       "personalInfo": "Informations personnelles",
       "companyInfo": "Informations entreprise",
-      "restart": "Recommencer",
-      "finish": "Terminer"
+      "restart": "Recommencer"
     },
     "preview": {
       "workspace": "Nom de l'entreprise",

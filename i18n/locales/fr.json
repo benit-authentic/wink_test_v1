@@ -1,4 +1,9 @@
 {
+  "home": {
+    "title": "Bienvenue sur WINK",
+    "subtitle": "Commencez votre inscription en quelques étapes simples",
+    "startButton": "Commencer l'inscription"
+  },
   "signup": {
     "stepper": {
       "step1": "Faisons connaissance",

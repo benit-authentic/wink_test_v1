@@ -1,4 +1,9 @@
 {
+  "home": {
+    "title": "Welcome to WINK",
+    "subtitle": "Start your registration in a few simple steps",
+    "startButton": "Start registration"
+  },
   "signup": {
     "stepper": {
       "step1": "Let's get to know each other",

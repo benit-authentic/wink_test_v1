@@ -3,13 +3,13 @@
     <div class="flex items-center justify-center min-h-[80vh]">
       <div class="text-center">
         <h1 class="text-4xl font-bold text-gray-900 mb-4">
-          Bienvenue sur WINK
+          {{ $t('home.title') }}
         </h1>
         <p class="text-gray-600 mb-8">
-          Commencez votre inscription en quelques étapes simples
+          {{ $t('home.subtitle') }}
         </p>
         <UButton 
-          label="Commencer l'inscription"
+          :label="$t('home.startButton')"
           size="xl"
           color="secondary"
           to="/signup/step-1"

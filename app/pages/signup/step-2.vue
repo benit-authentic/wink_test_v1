@@ -102,12 +102,15 @@
             </UFormField>
 
             <!-- Site internet -->
-            <UFormField :label="$t('signup.step2.website')" name="website">
+            <UFormField 
+              :label="$t('signup.step2.website')" 
+              name="website"
+            >
               <UInput 
                 v-model="formState.website" 
                 type="url"
                 size="lg"
-                placeholder="peugeot.com"
+                placeholder="https://peugeot.com"
                 class="w-full"
               >
               </UInput>
@@ -153,6 +156,16 @@ const formState = reactive({
   website: store.workspace.website || ''
 })
 
+// Validation du site internet
+const websiteError = computed(() => {
+  if (formState.website.trim() === '') return ''
+  const urlPattern = /^https?:\/\/.+/i
+  if (!urlPattern.test(formState.website.trim())) {
+    return t('signup.step2.websiteError')
+  }
+  return ''
+})
+
 // Mise à jour du store en temps réel
 watch(formState, (newValue) => {
   store.updateWorkspace({
@@ -164,14 +177,39 @@ watch(formState, (newValue) => {
 
 // Validation du formulaire
 const isFormValid = computed(() => {
-  return formState.companyName.trim() !== ''
+  const companyNameValid = formState.companyName.trim() !== ''
+  
+  // Validation du site internet : doit être vide OU commencer par http:// ou https://
+  let websiteValid = true
+  if (formState.website.trim() !== '') {
+    const urlPattern = /^https?:\/\/.+/i
+    websiteValid = urlPattern.test(formState.website.trim())
+  }
+  
+  return companyNameValid && websiteValid
 })
 
 // Simulation du téléversement de logo
 const handleLogoUpload = () => {
-  // Simuler un upload avec une image de démonstration
-  const demoLogoUrl = 'https://api.dicebear.com/7.x/shapes/svg?seed=' + Date.now()
-  store.updateWorkspace({ companyLogo: demoLogoUrl })
+  // Créer un input file invisible
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.accept = 'image/png, image/jpeg, image/jpg'
+  input.onchange = (e: Event) => {
+    const target = e.target as HTMLInputElement
+    const file = target.files?.[0]
+    if (file) {
+      // Vérifier la taille (max 5Mo)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('La taille de l\'image ne doit pas dépasser 5Mo')
+        return
+      }
+      // Créer une URL locale pour l'image
+      const imageUrl = URL.createObjectURL(file)
+      store.updateWorkspace({ companyLogo: imageUrl })
+    }
+  }
+  input.click()
 }
 
 const handleLogoDelete = () => {
@@ -186,8 +224,8 @@ const goBack = () => {
 const onSubmit = () => {
   if (isFormValid.value) {
     store.setCurrentStep(3)
-    // Navigation vers l'étape 3 (à créer ultérieurement)
-    console.log('Form submitted:', { userProfile: store.userProfile, workspace: store.workspace })
+    // Navigation vers l'étape 3
+    router.push('/signup/step-3')
   }
 }
 </script>

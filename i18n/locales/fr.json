@@ -34,7 +34,19 @@
       "companyDescription": "Description de l'entreprise",
       "companyDescriptionPlaceholder": "Peugeot est une entreprise française représentative de l'évolution du monde industriel du 20e siècle...",
       "website": "Site internet",
+      "websiteError": "Le site internet doit commencer par http:// ou https://",
       "continue": "Continuer"
+    },
+    "step3": {
+      "title": "Pour mieux vous connaître",
+      "back": "Retour",
+      "successTitle": "Félicitations ! 🎉",
+      "successMessage": "Votre espace de travail a été créé avec succès. Vous pouvez maintenant commencer à utiliser WINK.",
+      "summaryTitle": "Récapitulatif de vos informations",
+      "personalInfo": "Informations personnelles",
+      "companyInfo": "Informations entreprise",
+      "restart": "Recommencer",
+      "finish": "Terminer"
     },
     "preview": {
       "workspace": "Nom de l'entreprise",

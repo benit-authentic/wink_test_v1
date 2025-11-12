@@ -80,13 +80,12 @@
               />
             </UFormField>
 
-            <!-- Adresse mail (préremplie et désactivée) -->
+            <!-- Adresse mail -->
             <UFormField :label="$t('signup.step1.email')" name="email">
               <UInput 
                 v-model="formState.email" 
                 type="email"
                 size="lg"
-                disabled
                 icon="i-heroicons-envelope"
                 placeholder="alain.provist@peugeot.com"
                 class="w-full"
@@ -130,7 +129,7 @@ const { t } = useI18n()
 const formState = reactive({
   firstName: store.userProfile.firstName || '',
   lastName: store.userProfile.lastName || '',
-  email: store.userProfile.email || 'alain.provist@peugeot.com'
+  email: store.userProfile.email || ''
 })
 
 // Mise à jour du store en temps réel
@@ -156,9 +155,25 @@ const displayName = computed(() => {
 
 // Simulation du téléversement de photo
 const handlePhotoUpload = () => {
-  // Simuler un upload avec une image de démonstration
-  const demoImageUrl = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + Date.now()
-  store.updateUserProfile({ profilePhoto: demoImageUrl })
+  // Créer un input file invisible
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.accept = 'image/png, image/jpeg, image/jpg'
+  input.onchange = (e: Event) => {
+    const target = e.target as HTMLInputElement
+    const file = target.files?.[0]
+    if (file) {
+      // Vérifier la taille (max 5Mo)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('La taille de l\'image ne doit pas dépasser 5Mo')
+        return
+      }
+      // Créer une URL locale pour l'image
+      const imageUrl = URL.createObjectURL(file)
+      store.updateUserProfile({ profilePhoto: imageUrl })
+    }
+  }
+  input.click()
 }
 
 const handlePhotoDelete = () => {

@@ -34,7 +34,19 @@
       "companyDescription": "Company description",
       "companyDescriptionPlaceholder": "Peugeot is a French company representative of the evolution of the industrial world of the 20th century...",
       "website": "Website",
+      "websiteError": "Website must start with http:// or https://",
       "continue": "Continue"
+    },
+    "step3": {
+      "title": "To know you better",
+      "back": "Back",
+      "successTitle": "Congratulations! 🎉",
+      "successMessage": "Your workspace has been successfully created. You can now start using WINK.",
+      "summaryTitle": "Summary of your information",
+      "personalInfo": "Personal information",
+      "companyInfo": "Company information",
+      "restart": "Start over",
+      "finish": "Finish"
     },
     "preview": {
       "workspace": "Company name",

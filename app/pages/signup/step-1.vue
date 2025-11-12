@@ -2,14 +2,14 @@
   <NuxtLayout name="default">
     <div class="max-w-6xl mx-auto px-8 py-8">
       <!-- Grande carte englobante -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 pr-0">
         <!-- Stepper -->
         <Stepper :current-step="1" />
 
         <!-- Grille principale : Formulaire + Prévisualisation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 mt-8">
           <!-- Formulaire à gauche -->
-          <div>
+          <div class="pr-12">
             <h2 class="text-3xl font-bold text-gray-900 mb-8">
               {{ $t('signup.step1.title') }}
             </h2>
@@ -104,7 +104,7 @@
           </UForm>
           </div>
 
-          <!-- Prévisualisation à droite -->
+          <!-- Prévisualisation à droite (collée à la paroi) -->
           <div class="hidden lg:block h-full">
             <Preview 
               :user-profile="store.userProfile"

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-gray-100 rounded-2xl shadow-sm border border-gray-200 h-full flex overflow-hidden">
+  <div class="bg-gray-100 shadow-sm border-b border-r border-gray-200 h-full flex overflow-hidden">
     <!-- Barre latérale gauche (40%) -->
     <div class="w-[40%] bg-white border-r border-gray-200 flex flex-col p-4">
       <!-- Logo de l'entreprise (toujours visible) -->

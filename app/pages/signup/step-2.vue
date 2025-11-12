@@ -2,14 +2,14 @@
   <NuxtLayout name="default">
     <div class="max-w-6xl mx-auto px-8 py-8">
       <!-- Grande carte englobante -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 pr-0">
         <!-- Stepper -->
         <Stepper :current-step="2" />
 
         <!-- Grille principale : Formulaire + Prévisualisation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-2">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 mt-2">
           <!-- Formulaire à gauche -->
-          <div>
+          <div class="pr-12">
             <!-- Bouton Retour -->
            <UButton 
               icon="i-heroicons-chevron-left"

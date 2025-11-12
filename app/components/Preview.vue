@@ -2,8 +2,8 @@
   <div class="bg-gray-100 rounded-2xl shadow-sm border border-gray-200 h-full flex overflow-hidden">
     <!-- Barre latérale gauche (40%) -->
     <div class="w-[40%] bg-white border-r border-gray-200 flex flex-col p-4">
-      <!-- Logo de l'entreprise (Step 2) -->
-      <div v-if="workspace.companyName" class="mb-6">
+      <!-- Logo de l'entreprise (toujours visible) -->
+      <div class="mb-6">
         <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
           <!-- Logo entreprise -->
           <div class="w-6 h-6 rounded flex items-center justify-center shrink-0 overflow-hidden bg-gray-100">

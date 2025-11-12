@@ -6,7 +6,9 @@
         <div class="flex-1"></div>
         <img src="/wink.png" alt="WINK Logo" class="h-8" />
         <div class="flex-1 flex justify-end">
-          <LanguageSwitcher />
+          <ClientOnly>
+            <LanguageSwitcher />
+          </ClientOnly>
         </div>
       </div>
     </header>

@@ -1,17 +1,17 @@
 <template>
   <NuxtLayout name="default">
-    <div class="flex justify-center items-start px-8 lg:px-32 py-16">
-      <!-- Frame box - Container principal 1024px, padding right 0 pour coller le preview -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 w-full max-w-5xl flex flex-col justify-center items-center gap-4" style="padding: 40px 0px 40px 80px;">
-        <!-- Stepper - Ajout de padding right pour compenser -->
-        <div class="w-full" style="padding-right: 80px;">
+    <div class="flex justify-center items-start px-4 sm:px-8 lg:px-16 py-8 lg:py-16 bg-[#F9FAFB] min-h-screen">
+      <!-- Frame box - Container principal, responsive -->
+      <div class="bg-white rounded-2xl border border-[#EAECF0] w-full max-w-5xl p-6 lg:pl-20 lg:pr-0 lg:pt-10 lg:pb-10">
+        <!-- Stepper - Ajout de padding right pour compenser sur desktop -->
+        <div class="w-full lg:pr-20">
           <Stepper :current-step="1" />
         </div>
 
-        <!-- Content - Preview collé à droite, pas de gap -->
-        <div class="flex flex-row justify-between items-center w-full">
-          <!-- Left box - Formulaire 392px -->
-          <div class="flex flex-col items-start gap-6 w-[392px]">
+        <!-- Content - Responsive: column sur mobile, row sur desktop -->
+        <div class="flex flex-col lg:flex-row lg:justify-between items-start lg:items-center w-full mt-4 gap-8 lg:gap-0">
+          <!-- Left box - Formulaire responsive -->
+          <div class="flex flex-col items-start gap-6 w-full lg:w-[392px]">
             <!-- Header -->
             <h2 class="w-full text-2xl font-semibold leading-8 text-[#232528]" style="font-family: 'Poppins', sans-serif;">
               {{ $t('signup.step1.title') }}
@@ -129,8 +129,8 @@
           </UForm>
           </div>
 
-          <!-- Right box - Preview 392px -->
-          <div class="w-[392px] h-full">
+          <!-- Right box - Preview 392px - Masqué sur mobile/tablette, visible sur desktop -->
+          <div class="hidden lg:block lg:w-[392px] h-full">
             <Preview 
               :user-profile="store.userProfile"
               :workspace="store.workspace"

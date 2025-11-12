@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-[#F9FAFB] overflow-visible flex" style="width: 392px; height: 480px; box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);">
-    <!-- Sidebar navigation - 140px -->
-    <div class="bg-white shrink-0 flex flex-col relative overflow-visible" style="width: 140px; border-right: 0.5px solid #EAECF0;">
+  <div class="bg-[#F9FAFB] overflow-visible flex w-full lg:w-[392px] h-auto lg:h-[480px]" style="box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);">
+    <!-- Sidebar navigation - responsive -->
+    <div class="bg-white shrink-0 flex flex-col relative overflow-visible w-[120px] lg:w-[140px]" style="border-right: 0.5px solid #EAECF0;">
       <!-- Navigation section - padding 16px 0px 0px -->
       <div class="flex flex-col gap-3" style="padding: 16px 0px 0px;">
         <!-- Header avec logo entreprise - Normal ou Highlighted selon mode -->

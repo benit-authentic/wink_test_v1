@@ -1,17 +1,17 @@
 <template>
   <NuxtLayout name="default">
-    <div class="flex justify-center items-start py-16 bg-[#F9FAFB] min-h-screen">
-      <!-- Grande carte englobante : 1024px, padding right 0 pour coller le preview -->
-      <div class="bg-white rounded-2xl border border-[#EAECF0] w-full max-w-5xl" style="padding: 40px 0px 40px 80px;">
-        <!-- Stepper - Ajout de padding right pour compenser -->
-        <div class="w-full" style="padding-right: 80px;">
+    <div class="flex justify-center items-start px-4 sm:px-8 lg:px-16 py-8 lg:py-16 bg-[#F9FAFB] min-h-screen">
+      <!-- Grande carte englobante : responsive -->
+      <div class="bg-white rounded-2xl border border-[#EAECF0] w-full max-w-5xl p-6 lg:pl-20 lg:pr-0 lg:pt-10 lg:pb-10">
+        <!-- Stepper - Ajout de padding right pour compenser sur desktop -->
+        <div class="w-full lg:pr-20">
           <Stepper :current-step="2" />
         </div>
 
-        <!-- Layout principal : Formulaire + Prévisualisation - Preview collé à droite -->
-        <div class="flex justify-between mt-4">
-          <!-- Formulaire à gauche - 392px -->
-          <div class="shrink-0" style="width: 392px;">
+        <!-- Layout principal : Responsive column sur mobile, row sur desktop -->
+        <div class="flex flex-col lg:flex-row lg:justify-between mt-4 gap-8 lg:gap-0">
+          <!-- Formulaire à gauche - responsive -->
+          <div class="w-full lg:w-[392px]">
             <!-- Bouton Retour - custom button -->
             <button
               @click="goBack"
@@ -138,8 +138,8 @@
             </button>
           </div>
 
-          <!-- Prévisualisation à droite - 392px -->
-          <div class="shrink-0" style="width: 392px; margin-top: 160px;">
+          <!-- Prévisualisation à droite - Masqué sur mobile/tablette, visible sur desktop avec margin-top -->
+          <div class="hidden lg:block lg:w-[392px] lg:mt-40">
             <Preview 
               :user-profile="store.userProfile"
               :workspace="store.workspace"

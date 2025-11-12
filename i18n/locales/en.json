@@ -27,11 +27,17 @@
       "fileFormat": "format *.png or *.jpeg",
       "companyName": "Company name",
       "companyDescription": "Company description",
+      "companyDescriptionPlaceholder": "Peugeot is a French company representative of the evolution of the industrial world of the 20th century...",
       "website": "Website",
       "continue": "Continue"
     },
     "preview": {
-      "workspace": "Company name"
+      "workspace": "Company name",
+      "home": "Home",
+      "messages": "Messages",
+      "team": "Team",
+      "calendar": "Calendar",
+      "documents": "Documents"
     }
   }
 }

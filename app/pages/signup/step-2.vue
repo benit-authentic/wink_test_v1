@@ -94,7 +94,7 @@
                 v-model="formState.companyDescription" 
                 :rows="6"
                 size="lg"
-                placeholder="Peugeot est une entreprise française représentative de l'évolution du monde industriel du 20e siècle..."
+                :placeholder="$t('signup.step2.companyDescriptionPlaceholder')"
                 class="w-full"
               />
             </UFormField>

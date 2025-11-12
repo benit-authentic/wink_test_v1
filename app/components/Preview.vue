@@ -35,23 +35,23 @@
       <div class="flex-1 space-y-1">
         <div class="flex items-center gap-2 text-gray-600 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
           <UIcon name="i-heroicons-home" class="w-4 h-4" />
-          <span class="text-xs">Accueil</span>
+          <span class="text-xs">{{ t('signup.preview.home') }}</span>
         </div>
         <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
           <UIcon name="i-heroicons-inbox" class="w-4 h-4" />
-          <span class="text-xs">Messages</span>
+          <span class="text-xs">{{ t('signup.preview.messages') }}</span>
         </div>
         <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
           <UIcon name="i-heroicons-users" class="w-4 h-4" />
-          <span class="text-xs">Équipe</span>
+          <span class="text-xs">{{ t('signup.preview.team') }}</span>
         </div>
         <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
           <UIcon name="i-heroicons-calendar" class="w-4 h-4" />
-          <span class="text-xs">Calendrier</span>
+          <span class="text-xs">{{ t('signup.preview.calendar') }}</span>
         </div>
         <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
           <UIcon name="i-heroicons-document-text" class="w-4 h-4" />
-          <span class="text-xs">Documents</span>
+          <span class="text-xs">{{ t('signup.preview.documents') }}</span>
         </div>
       </div>
 

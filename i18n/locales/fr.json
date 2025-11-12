@@ -27,11 +27,17 @@
       "fileFormat": "au format *.png ou *.jpeg",
       "companyName": "Nom de l'entreprise",
       "companyDescription": "Description de l'entreprise",
+      "companyDescriptionPlaceholder": "Peugeot est une entreprise française représentative de l'évolution du monde industriel du 20e siècle...",
       "website": "Site internet",
       "continue": "Continuer"
     },
     "preview": {
-      "workspace": "Nom de l'entreprise"
+      "workspace": "Nom de l'entreprise",
+      "home": "Accueil",
+      "messages": "Messages",
+      "team": "Équipe",
+      "calendar": "Calendrier",
+      "documents": "Documents"
     }
   }
 }

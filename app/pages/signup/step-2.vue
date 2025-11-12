@@ -7,7 +7,7 @@
         <Stepper :current-step="2" />
 
         <!-- Grille principale : Formulaire + Prévisualisation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-2">
           <!-- Formulaire à gauche -->
           <div>
             <!-- Bouton Retour -->
@@ -17,7 +17,7 @@
               variant="link"
               color="primary"
               size="lg"
-              class="mb-8 font-semibold text-gray-900 hover:text-blue-800"
+              class="mb-3 font-semibold text-gray-900 hover:text-blue-800"
               @click="goBack"
           />
 
@@ -33,7 +33,7 @@
               </label>
               
               <div class="flex items-center gap-4">
-                <div class="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center border-2 border-gray-200">
+                <div class="w-18 h-18 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center border-2 border-gray-200">
                   <img 
                     v-if="store.workspace.companyLogo" 
                     :src="store.workspace.companyLogo" 
@@ -47,29 +47,31 @@
                   />
                 </div>
                 
-                <div class="flex items-center gap-2">
-                  <UButton 
-                    icon="i-heroicons-arrow-up-tray"
-                    :label="store.hasCompanyLogo ? $t('signup.step2.modifyPhoto') : $t('signup.step2.addPhoto')"
-                    variant="outline"
-                    size="sm"
-                    color="neutral"
-                    @click="handleLogoUpload"
-                  />
-                  <UButton 
-                    :label="$t('signup.step2.deletePhoto')"
-                    variant="outline"
-                    size="sm"
-                    color="neutral"
-                    :disabled="!store.hasCompanyLogo"
-                    @click="handleLogoDelete"
-                  />
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <UButton 
+                      icon="i-heroicons-arrow-up-tray"
+                      :label="store.hasCompanyLogo ? $t('signup.step2.modifyPhoto') : $t('signup.step2.addPhoto')"
+                      variant="outline"
+                      size="sm"
+                      color="neutral"
+                      @click="handleLogoUpload"
+                    />
+                    <UButton 
+                      :label="$t('signup.step2.deletePhoto')"
+                      variant="outline"
+                      size="sm"
+                      color="neutral"
+                      :disabled="!store.hasCompanyLogo"
+                      @click="handleLogoDelete"
+                    />
+                  </div>
+                  
+                  <p class="text-xs text-gray-400">
+                    {{ $t('signup.step2.fileFormat') }}
+                  </p>
                 </div>
               </div>
-              
-              <p class="text-xs text-gray-400 mt-2">
-                {{ $t('signup.step2.fileFormat') }}
-              </p>
             </div>
 
             <!-- Nom de l'entreprise -->

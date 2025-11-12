@@ -28,32 +28,34 @@
                   :text="store.userInitials"
                   size="3xl"
                   :src="store.userProfile.profilePhoto || undefined"
-                  class="ring-4 ring-white shadow-lg"
+                  class="w-20 h-20 ring-4 ring-white shadow-lg"
                 />
                 
-                <div class="flex items-center gap-2">
-                  <UButton 
-                    icon="i-heroicons-arrow-up-tray"
-                    :label="store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto')"
-                    variant="outline"
-                    size="sm"
-                    color="neutral"
-                    @click="handlePhotoUpload"
-                  />
-                  <UButton 
-                    :label="$t('signup.step1.deletePhoto')"
-                    variant="outline"
-                    size="sm"
-                    color="neutral"
-                    :disabled="!store.hasProfilePhoto"
-                    @click="handlePhotoDelete"
-                  />
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <UButton 
+                      icon="i-heroicons-arrow-up-tray"
+                      :label="store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto')"
+                      variant="outline"
+                      size="sm"
+                      color="neutral"
+                      @click="handlePhotoUpload"
+                    />
+                    <UButton 
+                      :label="$t('signup.step1.deletePhoto')"
+                      variant="outline"
+                      size="sm"
+                      color="neutral"
+                      :disabled="!store.hasProfilePhoto"
+                      @click="handlePhotoDelete"
+                    />
+                  </div>
+                  
+                  <p class="text-xs text-gray-400">
+                    {{ $t('signup.step1.fileFormat') }}
+                  </p>
                 </div>
               </div>
-              
-              <p class="text-xs text-gray-400 mt-2">
-                {{ $t('signup.step1.fileFormat') }}
-              </p>
             </div>
 
             <!-- Prénom -->

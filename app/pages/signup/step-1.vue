@@ -1,59 +1,70 @@
 <template>
   <NuxtLayout name="default">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
-      <!-- Grande carte englobante -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 lg:p-8 lg:pr-0">
-        <!-- Stepper -->
-        <Stepper :current-step="1" />
+    <div class="flex justify-center items-start px-8 lg:px-32 py-16">
+      <!-- Frame box - Container principal 1024px, padding right 0 pour coller le preview -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 w-full max-w-5xl flex flex-col justify-center items-center gap-4" style="padding: 40px 0px 40px 80px;">
+        <!-- Stepper - Ajout de padding right pour compenser -->
+        <div class="w-full" style="padding-right: 80px;">
+          <Stepper :current-step="1" />
+        </div>
 
-        <!-- Grille principale : Formulaire + Prévisualisation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 mt-4 sm:mt-6 lg:mt-8">
-          <!-- Formulaire à gauche -->
-          <div class="lg:pr-12">
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
+        <!-- Content - Preview collé à droite, pas de gap -->
+        <div class="flex flex-row justify-between items-center w-full">
+          <!-- Left box - Formulaire 392px -->
+          <div class="flex flex-col items-start gap-6 w-[392px]">
+            <!-- Header -->
+            <h2 class="w-full text-2xl font-semibold leading-8 text-[#232528]" style="font-family: 'Poppins', sans-serif;">
               {{ $t('signup.step1.title') }}
             </h2>
 
-            <UForm :state="formState" @submit="onSubmit" class="space-y-6">
+            <UForm :state="formState" @submit="onSubmit" class="w-full flex flex-col gap-6">
            
               <!-- Photo de profil -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-3">
+            <div class="flex flex-col gap-1.5 w-full">
+              <label class="text-xs font-medium text-[#344054]" style="font-family: 'Poppins', sans-serif;">
                 {{ $t('signup.step1.profilePhoto') }}
               </label>
               
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <UAvatar 
-                  :alt="displayName"
-                  :text="store.userInitials"
-                  size="3xl"
-                  :src="store.userProfile.profilePhoto || undefined"
-                  class="w-20 h-20 ring-4 ring-white shadow-lg"
-                />
+              <!-- Add photo - Container avec avatar et boutons -->
+              <div class="flex flex-row items-end gap-8">
+                <!-- Avatar 72px -->
+                <div class="w-[72px] h-[72px] rounded-full border-[3px] border-white shadow-md overflow-hidden shrink-0">
+                  <UAvatar 
+                    :alt="displayName"
+                    :text="store.userInitials"
+                    :src="store.userProfile.profilePhoto || undefined"
+                    size="3xl"
+                    class="w-full h-full"
+                  />
+                </div>
                 
-                <div class="flex flex-col gap-2 w-full sm:w-auto">
-                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <UButton 
-                      icon="i-heroicons-arrow-up-tray"
-                      :label="store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto')"
-                      variant="outline"
-                      size="sm"
-                      color="neutral"
+                <!-- Requirements - Boutons et texte -->
+                <div class="flex flex-col gap-2 flex-1">
+                  <!-- Actions - Boutons -->
+                  <div class="flex flex-row gap-2">
+                    <button 
+                      type="button" 
                       @click="handlePhotoUpload"
-                      class="w-full sm:w-auto"
-                    />
-                    <UButton 
-                      :label="$t('signup.step1.deletePhoto')"
-                      variant="outline"
-                      size="sm"
-                      color="neutral"
-                      :disabled="!store.hasProfilePhoto"
+                      class="flex flex-row justify-center items-center px-2.5 py-2 gap-1 h-8 bg-white border border-[#D0D5DD] shadow-xs rounded-lg"
+                    >
+                      <UIcon name="i-heroicons-arrow-up-tray" class="w-4 h-4 text-[#475467]" />
+                      <span class="text-xs font-medium text-[#475467]" style="font-family: 'Poppins', sans-serif;">
+                        {{ store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto') }}
+                      </span>
+                    </button>
+                    <button 
                       @click="handlePhotoDelete"
-                      class="w-full sm:w-auto"
-                    />
+                      :disabled="!store.hasProfilePhoto"
+                      class="flex flex-row justify-center items-center px-2.5 py-2 gap-1 h-8 bg-white border border-[#D0D5DD] shadow-xs rounded-lg disabled:opacity-50"
+                    >
+                      <span class="text-xs font-medium text-[#475467]" style="font-family: 'Poppins', sans-serif;">
+                        {{ $t('signup.step1.deletePhoto') }}
+                      </span>
+                    </button>
                   </div>
                   
-                  <p class="text-xs text-gray-400">
+                  <!-- Label - Texte format -->
+                  <p class="text-xs font-normal text-[#667085]" style="font-family: 'Poppins', sans-serif;">
                     {{ $t('signup.step1.fileFormat') }}
                   </p>
                 </div>
@@ -61,52 +72,65 @@
             </div>
 
             <!-- Prénom -->
-            <UFormField :label="$t('signup.step1.firstName')" name="firstName">
-              <UInput 
+            <div class="flex flex-col gap-1.5 w-full">
+              <label class="text-xs font-medium text-[#344054]" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step1.firstName') }}
+              </label>
+              <input 
                 v-model="formState.firstName" 
-                size="lg"
+                type="text"
                 placeholder="Alain"
-                class="w-full"
+                class="flex flex-row items-center px-3 py-2 gap-2 w-full h-9 bg-white border border-[#D0D5DD] shadow-xs rounded-lg text-sm font-normal text-[#232528]"
+                style="font-family: 'Poppins', sans-serif;"
               />
-            </UFormField>
+            </div>
 
             <!-- Nom -->
-            <UFormField :label="$t('signup.step1.lastName')" name="lastName">
-              <UInput 
+            <div class="flex flex-col gap-1.5 w-full">
+              <label class="text-xs font-medium text-[#344054]" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step1.lastName') }}
+              </label>
+              <input 
                 v-model="formState.lastName" 
-                size="lg"
+                type="text"
                 placeholder="Provist"
-                class="w-full"
+                class="flex flex-row items-center px-3 py-2 gap-2 w-full h-9 bg-white border border-[#D0D5DD] shadow-xs rounded-lg text-sm font-normal text-[#232528]"
+                style="font-family: 'Poppins', sans-serif;"
               />
-            </UFormField>
+            </div>
 
             <!-- Adresse mail -->
-            <UFormField :label="$t('signup.step1.email')" name="email">
-              <UInput 
-                v-model="formState.email" 
-                type="email"
-                size="lg"
-                icon="i-heroicons-envelope"
-                placeholder="alain.provist@peugeot.com"
-                class="w-full"
-              />
-            </UFormField>
+            <div class="flex flex-col gap-1.5 w-full">
+              <label class="text-xs font-medium text-[#344054]" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step1.email') }}
+              </label>
+              <div class="flex flex-row items-center px-3 py-2 gap-2 w-full h-9 bg-white opacity-75 border border-[#CAD5E2] rounded-md">
+                <UIcon name="i-heroicons-envelope" class="w-5 h-5 text-[#90A1B9]" />
+                <input 
+                  v-model="formState.email" 
+                  type="email"
+                  placeholder="alain.provist@peugeot.com"
+                  class="flex-1 bg-transparent border-none outline-none text-sm font-normal text-[#0F172B]"
+                  style="font-family: 'DM Sans', sans-serif;"
+                />
+              </div>
+            </div>
 
             <!-- Bouton Continuer -->
-            <UButton 
-              color="secondary"
+            <button
               type="submit"
-              size="xl"
-              block
-              :label="$t('signup.step1.continue')"
-              class="mt-8"
               :disabled="!isFormValid"
-            />
+              class="flex flex-row justify-center items-center px-3 py-2 gap-1 w-full h-9 bg-[#0072FF] shadow-xs rounded-lg disabled:opacity-50"
+            >
+              <span class="text-sm font-medium text-white" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step1.continue') }}
+              </span>
+            </button>
           </UForm>
           </div>
 
-          <!-- Prévisualisation à droite (desktop uniquement) -->
-          <div class="hidden lg:block h-full">
+          <!-- Right box - Preview 392px -->
+          <div class="w-[392px] h-full">
             <Preview 
               :user-profile="store.userProfile"
               :workspace="store.workspace"

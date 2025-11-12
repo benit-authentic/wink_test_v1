@@ -1,33 +1,42 @@
 <template>
-  <div class="w-full max-w-3xl mx-auto py-4 sm:py-6 lg:py-8">
-    <div class="flex items-start justify-center px-2 sm:px-0">
-      <template v-for="(step, index) in steps" :key="step.number">
-        <!-- Étape -->
-        <div class="flex flex-col items-center">
-          <div 
-            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold text-xs sm:text-sm transition-all duration-300 mb-2 sm:mb-3"
-            :class="currentStep >= step.number 
-              ? 'bg-blue-500 text-white' 
-              : 'bg-white border-2 border-gray-300 text-gray-400'"
+  <div class="flex flex-row items-center w-full max-w-[864px] h-[46px] relative">
+    <template v-for="(step, index) in steps" :key="step.number">
+      <!-- Step -->
+      <div class="flex flex-col items-center gap-1.5 w-[272px]">
+        <!-- Stepper Item - Circle -->
+        <div 
+          class="flex flex-row justify-center items-center w-6 h-6 rounded-full transition-all duration-300"
+          :class="currentStep >= step.number 
+            ? 'bg-[#0072FF]' 
+            : 'bg-[#F9FAFB]'"
+        >
+          <span 
+            class="text-sm font-medium leading-5 text-center"
+            :class="currentStep >= step.number ? 'text-white' : 'text-[#667085]'"
+            style="font-family: 'DM Sans', sans-serif;"
           >
             {{ step.number }}
-          </div>
-          <p 
-            class="text-xs sm:text-sm text-center max-w-20 sm:max-w-[120px] lg:max-w-[150px] transition-colors duration-300 leading-tight"
-            :class="currentStep >= step.number ? 'text-gray-900 font-medium' : 'text-gray-400'"
-          >
-            {{ step.label }}
-          </p>
+          </span>
         </div>
+        
+        <!-- Title -->
+        <span 
+          class="text-xs font-medium leading-4 text-center w-full transition-colors duration-300"
+          :class="currentStep >= step.number ? 'text-[#344054]' : 'text-[#344054]'"
+          style="font-family: 'DM Sans', sans-serif;"
+        >
+          {{ step.label }}
+        </span>
+      </div>
 
-        <!-- Ligne de connexion (sauf après la dernière étape) -->
-        <div 
-          v-if="index < steps.length - 1"
-          class="w-12 sm:w-20 lg:w-100 h-1 mx-2 sm:mx-3 lg:mx-4 rounded-full transition-colors duration-300 self-start mt-[15px] sm:mt-[19px]"
-          :class="currentStep > step.number ? 'bg-blue-500' : 'bg-gray-200'"
-        ></div>
-      </template>
-    </div>
+      <!-- Separator ligne entre les steps -->
+      <div 
+        v-if="index < steps.length - 1"
+        class="absolute w-[216px] h-0.5 rounded-full transition-colors duration-300"
+        :class="currentStep > step.number ? 'bg-[#0072FF]' : 'bg-[#EAECF0]'"
+        :style="{ left: index === 0 ? '164px' : '436px', top: '11px' }"
+      ></div>
+    </template>
   </div>
 </template>
 

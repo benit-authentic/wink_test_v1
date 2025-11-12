@@ -1,139 +1,149 @@
 <template>
   <NuxtLayout name="default">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
-      <!-- Grande carte englobante -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 lg:p-8 lg:pr-0">
-        <!-- Stepper -->
-        <Stepper :current-step="2" />
+    <div class="flex justify-center items-start py-16 bg-[#F9FAFB] min-h-screen">
+      <!-- Grande carte englobante : 1024px, padding right 0 pour coller le preview -->
+      <div class="bg-white rounded-2xl border border-[#EAECF0] w-full max-w-5xl" style="padding: 40px 0px 40px 80px;">
+        <!-- Stepper - Ajout de padding right pour compenser -->
+        <div class="w-full" style="padding-right: 80px;">
+          <Stepper :current-step="2" />
+        </div>
 
-        <!-- Grille principale : Formulaire + Prévisualisation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 mt-2">
-          <!-- Formulaire à gauche -->
-          <div class="lg:pr-12">
-            <!-- Bouton Retour -->
-           <UButton 
-              icon="i-heroicons-chevron-left"
-              :label="$t('signup.step2.back')"
-              variant="link"
-              color="primary"
-              size="lg"
-              class="mb-3 font-semibold text-gray-900 hover:text-blue-800"
+        <!-- Layout principal : Formulaire + Prévisualisation - Preview collé à droite -->
+        <div class="flex justify-between mt-4">
+          <!-- Formulaire à gauche - 392px -->
+          <div class="shrink-0" style="width: 392px;">
+            <!-- Bouton Retour - custom button -->
+            <button
               @click="goBack"
-          />
+              class="flex items-center gap-1.5 mb-4 text-[#0072FF] hover:text-[#0060D9] transition-colors"
+              style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; line-height: 20px;"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              {{ $t('signup.step2.back') }}
+            </button>
 
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
+            <h2 class="text-2xl font-semibold leading-8 text-[#232528] mb-6" style="font-family: 'Poppins', sans-serif;">
               {{ $t('signup.step2.title') }}
             </h2>
 
-            <UForm :state="formState" @submit="onSubmit" class="space-y-6">
-            <!-- Logo de l'entreprise -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-3">
+            <!-- Logo de l'entreprise - 72px comme l'avatar -->
+            <div class="mb-6">
+              <label class="block text-xs font-medium text-[#344054] mb-2" style="font-family: 'Poppins', sans-serif;">
                 {{ $t('signup.step2.companyLogo') }}
               </label>
               
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <div class="w-18 h-18 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center border-2 border-gray-200">
+              <div class="flex items-center gap-3">
+                <!-- Logo 72px avec bordure blanche -->
+                <div class="w-[72px] h-[72px] rounded-full border-[3px] border-white shadow-md shrink-0 overflow-hidden bg-[#F9FAFB] flex items-center justify-center">
                   <img 
                     v-if="store.workspace.companyLogo" 
                     :src="store.workspace.companyLogo" 
                     alt="Company logo"
                     class="w-full h-full object-cover"
                   />
-                  <UIcon 
-                    v-else 
-                    name="i-heroicons-building-office-2" 
-                    class="w-10 h-10 text-gray-400"
-                  />
+                  <svg v-else class="w-9 h-9 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
                 </div>
                 
-                <div class="flex flex-col gap-2 w-full sm:w-auto">
-                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <UButton 
-                      icon="i-heroicons-arrow-up-tray"
-                      :label="store.hasCompanyLogo ? $t('signup.step2.modifyPhoto') : $t('signup.step2.addPhoto')"
-                      variant="outline"
-                      size="sm"
-                      color="neutral"
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <!-- Bouton Ajouter/Modifier - 32px height -->
+                    <button
+                      type="button"
                       @click="handleLogoUpload"
-                      class="w-full sm:w-auto"
-                    />
-                    <UButton 
-                      :label="$t('signup.step2.deletePhoto')"
-                      variant="outline"
-                      size="sm"
-                      color="neutral"
-                      :disabled="!store.hasCompanyLogo"
+                      class="border border-[#D0D5DD] rounded-lg bg-white hover:bg-gray-50 transition-colors flex items-center justify-center gap-1.5"
+                      style="height: 32px; padding: 6px 10px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; line-height: 16px; color: #344054;"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                      </svg>
+                      {{ store.hasCompanyLogo ? $t('signup.step2.modifyPhoto') : $t('signup.step2.addPhoto') }}
+                    </button>
+                    
+                    <!-- Bouton Supprimer - 32px height -->
+                    <button
                       @click="handleLogoDelete"
-                      class="w-full sm:w-auto"
-                    />
+                      :disabled="!store.hasCompanyLogo"
+                      class="border border-[#D0D5DD] rounded-lg bg-white hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      style="height: 32px; padding: 6px 10px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; line-height: 16px; color: #344054;"
+                    >
+                      {{ $t('signup.step2.deletePhoto') }}
+                    </button>
                   </div>
                   
-                  <p class="text-xs text-gray-400">
+                  <p class="text-[10px] leading-4 text-[#667085]" style="font-family: 'DM Sans', sans-serif;">
                     {{ $t('signup.step2.fileFormat') }}
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- Nom de l'entreprise -->
-            <UFormField 
-              :label="$t('signup.step2.companyName') " 
-              name="companyName"
-              required
-            >
-              <UInput 
-                v-model="formState.companyName" 
-                size="lg"
+            <!-- Nom de l'entreprise - 36px height -->
+            <div class="mb-6">
+              <label class="block text-xs font-medium text-[#344054] mb-2" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step2.companyName') }} <span class="text-red-500">*</span>
+              </label>
+              <input 
+                v-model="formState.companyName"
+                type="text"
                 placeholder="Peugeot"
-                class="w-full"
+                class="w-full h-9 border border-[#D0D5DD] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0072FF] focus:border-transparent transition-all"
+                style="padding: 8px 12px; font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 20px; color: #232528;"
               />
-            </UFormField>
+            </div>
 
-            <!-- Description de l'entreprise -->
-            <UFormField :label="$t('signup.step2.companyDescription')" name="companyDescription">
-              <UTextarea 
-                v-model="formState.companyDescription" 
-                :rows="6"
-                size="lg"
+            <!-- Description de l'entreprise - textarea -->
+            <div class="mb-6">
+              <label class="block text-xs font-medium text-[#344054] mb-2" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step2.companyDescription') }}
+              </label>
+              <textarea 
+                v-model="formState.companyDescription"
                 :placeholder="$t('signup.step2.companyDescriptionPlaceholder')"
-                class="w-full"
-              />
-            </UFormField>
+                rows="6"
+                class="w-full border border-[#D0D5DD] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0072FF] focus:border-transparent transition-all resize-none"
+                style="padding: 8px 12px; font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 20px; color: #232528;"
+              ></textarea>
+            </div>
 
-            <!-- Site internet -->
-            <UFormField 
-              :label="$t('signup.step2.website')" 
-              name="website"
-            >
-              <UInput 
-                v-model="formState.website" 
+            <!-- Site internet - 36px height avec validation -->
+            <div class="mb-8">
+              <label class="block text-xs font-medium text-[#344054] mb-2" style="font-family: 'Poppins', sans-serif;">
+                {{ $t('signup.step2.website') }}
+              </label>
+              <input 
+                v-model="formState.website"
                 type="url"
-                size="lg"
                 placeholder="https://peugeot.com"
-                class="w-full"
-              >
-              </UInput>
-            </UFormField>
+                class="w-full h-9 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0072FF] focus:border-transparent transition-all"
+                :class="websiteError ? 'border-red-500' : 'border-[#D0D5DD]'"
+                style="padding: 8px 12px; font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 20px; color: #232528;"
+              />
+              <p v-if="websiteError" class="mt-1 text-xs text-red-500" style="font-family: 'Poppins', sans-serif;">
+                {{ websiteError }}
+              </p>
+            </div>
 
-            <!-- Bouton Continuer -->
-            <UButton 
-              color="secondary"
-              type="submit"
-              size="xl"
-              block
-              :label="$t('signup.step2.continue')"
-              class="mt-8"
+            <!-- Bouton Continuer - 36px height -->
+            <button
+              @click="onSubmit"
               :disabled="!isFormValid"
-            />
-          </UForm>
+              class="w-full rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              style="height: 36px; background: #0072FF; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; line-height: 20px; color: white;"
+            >
+              {{ $t('signup.step2.continue') }}
+            </button>
           </div>
 
-          <!-- Prévisualisation à droite (desktop uniquement) -->
-          <div class="hidden lg:block h-full">
+          <!-- Prévisualisation à droite - 392px -->
+          <div class="shrink-0" style="width: 392px; margin-top: 160px;">
             <Preview 
               :user-profile="store.userProfile"
               :workspace="store.workspace"
+              highlight-mode="company"
             />
           </div>
         </div>

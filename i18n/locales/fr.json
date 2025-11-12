@@ -37,7 +37,9 @@
       "messages": "Messages",
       "team": "Équipe",
       "calendar": "Calendrier",
-      "documents": "Documents"
+      "documents": "Documents",
+      "showPreview": "Voir l'aperçu",
+      "title": "Aperçu"
     }
   }
 }

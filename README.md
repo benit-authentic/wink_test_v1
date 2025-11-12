@@ -103,9 +103,12 @@ Changement de langue via le bouton dans le header. Toutes les interfaces (formul
 
 ## 🎨 Design
 
-- **Desktop First** : Optimisé pour les écrans ≥1024px
+- **Responsive** : Adapté mobile, tablette et desktop
+  - **Mobile** : Formulaire en pleine largeur, bouton "Voir l'aperçu" pour afficher le preview en modal
+  - **Tablette (≥640px)** : Interface optimisée avec espacements adaptés
+  - **Desktop (≥1024px)** : Preview en temps réel à côté du formulaire
 - **Layout unifié** : Stepper, formulaire et preview dans une seule carte
-- **Preview collé** : Effet visuel moderne avec le dashboard collé à la paroi droite
+- **Preview collé** : Effet visuel moderne avec le dashboard collé à la paroi droite (desktop)
 - **Cohérence visuelle** : Utilisation exclusive des composants Nuxt UI
 
 ## 📦 Scripts Disponibles

@@ -1,16 +1,16 @@
 <template>
   <NuxtLayout name="default">
-    <div class="max-w-6xl mx-auto px-8 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
       <!-- Grande carte englobante -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 pr-0">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 lg:p-8 lg:pr-0">
         <!-- Stepper -->
         <Stepper :current-step="1" />
 
         <!-- Grille principale : Formulaire + Prévisualisation -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 mt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 mt-4 sm:mt-6 lg:mt-8">
           <!-- Formulaire à gauche -->
-          <div class="pr-12">
-            <h2 class="text-3xl font-bold text-gray-900 mb-8">
+          <div class="lg:pr-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
               {{ $t('signup.step1.title') }}
             </h2>
 
@@ -22,7 +22,7 @@
                 {{ $t('signup.step1.profilePhoto') }}
               </label>
               
-              <div class="flex items-center gap-4">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <UAvatar 
                   :alt="displayName"
                   :text="store.userInitials"
@@ -31,8 +31,8 @@
                   class="w-20 h-20 ring-4 ring-white shadow-lg"
                 />
                 
-                <div class="flex flex-col gap-2">
-                  <div class="flex items-center gap-2">
+                <div class="flex flex-col gap-2 w-full sm:w-auto">
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <UButton 
                       icon="i-heroicons-arrow-up-tray"
                       :label="store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto')"
@@ -40,6 +40,7 @@
                       size="sm"
                       color="neutral"
                       @click="handlePhotoUpload"
+                      class="w-full sm:w-auto"
                     />
                     <UButton 
                       :label="$t('signup.step1.deletePhoto')"
@@ -48,6 +49,7 @@
                       color="neutral"
                       :disabled="!store.hasProfilePhoto"
                       @click="handlePhotoDelete"
+                      class="w-full sm:w-auto"
                     />
                   </div>
                   
@@ -104,7 +106,7 @@
           </UForm>
           </div>
 
-          <!-- Prévisualisation à droite (collée à la paroi) -->
+          <!-- Prévisualisation à droite (desktop uniquement) -->
           <div class="hidden lg:block h-full">
             <Preview 
               :user-profile="store.userProfile"

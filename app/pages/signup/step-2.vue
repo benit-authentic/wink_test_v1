@@ -50,8 +50,9 @@
                   </svg>
                 </div>
                 
-                <div class="flex flex-col gap-2">
-                  <div class="flex items-center gap-2">
+                <div class="flex flex-col gap-2 flex-1">
+                  <!-- Boutons responsives: colonne sur mobile, ligne sur desktop -->
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <!-- Bouton Ajouter/Modifier - 32px height -->
                     <button
                       type="button"

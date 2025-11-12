@@ -40,8 +40,8 @@
                 
                 <!-- Requirements - Boutons et texte -->
                 <div class="flex flex-col gap-2 flex-1">
-                  <!-- Actions - Boutons -->
-                  <div class="flex flex-row gap-2">
+                  <!-- Actions - Boutons responsives: colonne sur mobile, ligne sur desktop -->
+                  <div class="flex flex-col sm:flex-row gap-2">
                     <button 
                       type="button" 
                       @click="handlePhotoUpload"

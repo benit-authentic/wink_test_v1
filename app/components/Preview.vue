@@ -1,65 +1,98 @@
 <template>
-  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 h-full flex flex-col">
-    <!-- Header Preview -->
-    <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
-      <img src="/wink.png" alt="WINK Logo" class="h-6" />
-      <div class="flex items-center gap-3 text-gray-400">
-        <UIcon name="i-heroicons-bell" class="w-5 h-5" />
-        <UIcon name="i-heroicons-chat-bubble-left" class="w-5 h-5" />
-        <UIcon name="i-heroicons-cog-6-tooth" class="w-5 h-5" />
+  <div class="bg-gray-100 rounded-2xl shadow-sm border border-gray-200 h-full flex overflow-hidden">
+    <!-- Barre latérale gauche (30%) -->
+    <div class="w-[40%] bg-white border-r border-gray-200 flex flex-col p-4">
+      <!-- Logo de l'entreprise (Step 2) -->
+      <div v-if="workspace.companyName" class="mb-6">
+        <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <!-- Logo entreprise -->
+          <div class="w-6 h-6 rounded flex items-center justify-center shrink-0 overflow-hidden bg-gray-100">
+            <img 
+              v-if="workspace.companyLogo" 
+              :src="workspace.companyLogo"
+              :alt="displayWorkspaceName"
+              class="w-full h-full object-cover"
+            />
+            <UIcon 
+              v-else 
+              name="i-heroicons-building-office-2" 
+              class="w-4 h-4 text-gray-400"
+            />
+          </div>
+          
+          <!-- Nom entreprise -->
+          <span class="text-xs font-medium text-gray-900 truncate flex-1">
+            {{ displayWorkspaceName }}
+          </span>
+          
+          <!-- Icônes settings et chevron -->
+          <UIcon name="i-heroicons-cog-6-tooth" class="w-3 h-3 text-gray-400 shrink-0" />
+          <UIcon name="i-heroicons-chevron-up-down" class="w-3 h-3 text-gray-400 shrink-0" />
+        </div>
+      </div>
+
+      <!-- Navigation simulée (espace central) -->
+      <div class="flex-1 space-y-1">
+        <div class="flex items-center gap-2 text-gray-600 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <UIcon name="i-heroicons-home" class="w-4 h-4" />
+          <span class="text-xs">Accueil</span>
+        </div>
+        <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <UIcon name="i-heroicons-inbox" class="w-4 h-4" />
+          <span class="text-xs">Messages</span>
+        </div>
+        <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <UIcon name="i-heroicons-users" class="w-4 h-4" />
+          <span class="text-xs">Équipe</span>
+        </div>
+        <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <UIcon name="i-heroicons-calendar" class="w-4 h-4" />
+          <span class="text-xs">Calendrier</span>
+        </div>
+        <div class="flex items-center gap-2 text-gray-400 text-xs py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <UIcon name="i-heroicons-document-text" class="w-4 h-4" />
+          <span class="text-xs">Documents</span>
+        </div>
+      </div>
+
+      <!-- Profil utilisateur en bas (Step 1) -->
+      <div class="pt-4 border-t border-gray-100 mt-auto">
+        <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+          <UAvatar 
+            :alt="displayUserName"
+            :text="displayInitials"
+            size="xs"
+            :src="userProfile.profilePhoto || undefined"
+          />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-medium text-gray-900 truncate">
+              {{ displayUserName }}
+            </p>
+          </div>
+          <UIcon name="i-heroicons-chevron-up-down" class="w-3 h-3 text-gray-400 shrink-0" />
+        </div>
       </div>
     </div>
 
-    <!-- Navigation simulée -->
-    <div class="space-y-1 mb-8 flex-1">
-      <div class="flex items-center gap-3 text-gray-400 text-sm py-2">
-        <!-- Logo de l'entreprise ou icône par défaut -->
-        <div class="w-5 h-5 rounded flex items-center justify-center shrink-0 overflow-hidden">
-          <img 
-            v-if="workspace.companyLogo" 
-            :src="workspace.companyLogo" 
-            :alt="displayWorkspaceName"
-            class="w-full h-full object-cover"
-          />
-          <UIcon 
-            v-else 
-            name="i-heroicons-squares-2x2" 
-            class="w-5 h-5"
-          />
+    <!-- Contenu principal (70%) -->
+    <div class="flex-1 bg-gray-100 flex flex-col">
+      <!-- Header avec logo WINK et icônes -->
+      <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+        <img src="/wink.png" alt="WINK Logo" class="h-4" />
+        
+        <div class="flex items-center gap-2">
+          <button class="p-1.5 rounded-lg hover:bg-gray-50 transition-colors">
+            <UIcon name="i-heroicons-bell" class="w-4 h-4 text-gray-400" />
+          </button>
+          <button class="p-1.5 rounded-lg hover:bg-gray-50 transition-colors">
+            <UIcon name="i-heroicons-megaphone" class="w-4 h-4 text-gray-400" />
+          </button>
+          <button class="p-1.5 rounded-lg hover:bg-gray-50 transition-colors">
+            <UIcon name="i-heroicons-question-mark-circle" class="w-4 h-4 text-gray-400" />
+          </button>
         </div>
-        <span class="text-xs truncate flex-1">{{ displayWorkspaceName }}</span>
-        <UIcon name="i-heroicons-chevron-down" class="w-4 h-4 shrink-0" />
       </div>
-      <div class="flex items-center gap-3 text-gray-400 text-sm py-2">
-        <UIcon name="i-heroicons-inbox" class="w-5 h-5" />
-      </div>
-      <div class="flex items-center gap-3 text-gray-400 text-sm py-2">
-        <UIcon name="i-heroicons-users" class="w-5 h-5" />
-      </div>
-      <div class="flex items-center gap-3 text-gray-400 text-sm py-2">
-        <UIcon name="i-heroicons-calendar" class="w-5 h-5" />
-      </div>
-      <div class="flex items-center gap-3 text-gray-400 text-sm py-2">
-        <UIcon name="i-heroicons-document-text" class="w-5 h-5" />
-      </div>
-    </div>
 
-    <!-- Profil utilisateur en bas -->
-    <div class="pt-6 border-t border-gray-100">
-      <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200">
-        <UAvatar 
-          :alt="displayUserName"
-          :text="displayInitials"
-          size="sm"
-          :src="userProfile.profilePhoto || undefined"
-        />
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-medium text-gray-900 truncate">
-            {{ displayUserName }}
-          </p>
-        </div>
-        <UIcon name="i-heroicons-chevron-down" class="w-4 h-4 text-gray-400 shrink-0" />
-      </div>
     </div>
   </div>
 </template>

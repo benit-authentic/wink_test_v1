@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50">
     <!-- Header avec logo WINK -->
-    <header class="py-6 px-8 bg-white">
+    <header class="py-3 px-8">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <div class="flex-1"></div>
         <img src="/wink.png" alt="WINK Logo" class="h-8" />

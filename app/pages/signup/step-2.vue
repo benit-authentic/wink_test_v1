@@ -1,29 +1,31 @@
 <template>
   <NuxtLayout name="default">
-    <div class="max-w-7xl mx-auto px-8 py-8">
-      <!-- Stepper -->
-      <Stepper :current-step="2" />
+    <div class="max-w-6xl mx-auto px-8 py-8">
+      <!-- Grande carte englobante -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+        <!-- Stepper -->
+        <Stepper :current-step="2" />
 
-      <!-- Grille principale : Formulaire + Prévisualisation -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
-        <!-- Formulaire à gauche -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          <!-- Bouton Retour -->
-         <UButton 
-            icon="i-heroicons-chevron-left"
-            :label="$t('signup.step2.back')"
-            variant="link"
-            color="primary"
-            size="lg"
-            class="mb-8 font-semibold text-gray-900 hover:text-blue-800"
-            @click="goBack"
-        />
+        <!-- Grille principale : Formulaire + Prévisualisation -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+          <!-- Formulaire à gauche -->
+          <div>
+            <!-- Bouton Retour -->
+           <UButton 
+              icon="i-heroicons-chevron-left"
+              :label="$t('signup.step2.back')"
+              variant="link"
+              color="primary"
+              size="lg"
+              class="mb-8 font-semibold text-gray-900 hover:text-blue-800"
+              @click="goBack"
+          />
 
-          <h2 class="text-3xl font-bold text-gray-900 mb-8">
-            {{ $t('signup.step2.title') }}
-          </h2>
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">
+              {{ $t('signup.step2.title') }}
+            </h2>
 
-          <UForm :state="formState" @submit="onSubmit" class="space-y-6">
+            <UForm :state="formState" @submit="onSubmit" class="space-y-6">
             <!-- Logo de l'entreprise -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-3">
@@ -51,13 +53,14 @@
                     :label="store.hasCompanyLogo ? $t('signup.step2.modifyPhoto') : $t('signup.step2.addPhoto')"
                     variant="outline"
                     size="sm"
+                    color="neutral"
                     @click="handleLogoUpload"
                   />
                   <UButton 
                     :label="$t('signup.step2.deletePhoto')"
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
-                    color="error"
+                    color="neutral"
                     :disabled="!store.hasCompanyLogo"
                     @click="handleLogoDelete"
                   />
@@ -108,22 +111,24 @@
 
             <!-- Bouton Continuer -->
             <UButton 
+              color="secondary"
               type="submit"
               size="xl"
               block
               :label="$t('signup.step2.continue')"
-              class="mt-8 font-semibold text-gray-900 hover:text-blue-800"
+              class="mt-8"
               :disabled="!isFormValid"
             />
           </UForm>
-        </div>
+          </div>
 
-        <!-- Prévisualisation à droite -->
-        <div class="hidden lg:block h-full">
-          <Preview 
-            :user-profile="store.userProfile"
-            :workspace="store.workspace"
-          />
+          <!-- Prévisualisation à droite -->
+          <div class="hidden lg:block h-full">
+            <Preview 
+              :user-profile="store.userProfile"
+              :workspace="store.workspace"
+            />
+          </div>
         </div>
       </div>
     </div>

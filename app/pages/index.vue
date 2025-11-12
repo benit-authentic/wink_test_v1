@@ -11,6 +11,7 @@
         <UButton 
           label="Commencer l'inscription"
           size="xl"
+          color="secondary"
           to="/signup/step-1"
         />
       </div>

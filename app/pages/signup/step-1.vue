@@ -1,19 +1,22 @@
 <template>
   <NuxtLayout name="default">
-    <div class="max-w-7xl mx-auto px-8 py-8">
-      <!-- Stepper -->
-      <Stepper :current-step="1" />
+    <div class="max-w-6xl mx-auto px-8 py-8">
+      <!-- Grande carte englobante -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+        <!-- Stepper -->
+        <Stepper :current-step="1" />
 
-      <!-- Grille principale : Formulaire + Prévisualisation -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
-        <!-- Formulaire à gauche -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          <h2 class="text-3xl font-bold text-gray-900 mb-8">
-            {{ $t('signup.step1.title') }}
-          </h2>
+        <!-- Grille principale : Formulaire + Prévisualisation -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-8">
+          <!-- Formulaire à gauche -->
+          <div>
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">
+              {{ $t('signup.step1.title') }}
+            </h2>
 
-          <UForm :state="formState" @submit="onSubmit" class="space-y-6">
-            <!-- Photo de profil -->
+            <UForm :state="formState" @submit="onSubmit" class="space-y-6">
+           
+              <!-- Photo de profil -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-3">
                 {{ $t('signup.step1.profilePhoto') }}
@@ -23,9 +26,9 @@
                 <UAvatar 
                   :alt="displayName"
                   :text="store.userInitials"
-                  size="xl"
+                  size="3xl"
                   :src="store.userProfile.profilePhoto || undefined"
-                  class="ring-4 ring-gray-100"
+                  class="ring-4 ring-white shadow-lg"
                 />
                 
                 <div class="flex items-center gap-2">
@@ -34,13 +37,14 @@
                     :label="store.hasProfilePhoto ? $t('signup.step1.modifyPhoto') : $t('signup.step1.addPhoto')"
                     variant="outline"
                     size="sm"
+                    color="neutral"
                     @click="handlePhotoUpload"
                   />
                   <UButton 
                     :label="$t('signup.step1.deletePhoto')"
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
-                    color="error"
+                    color="neutral"
                     :disabled="!store.hasProfilePhoto"
                     @click="handlePhotoDelete"
                   />
@@ -87,6 +91,7 @@
 
             <!-- Bouton Continuer -->
             <UButton 
+              color="secondary"
               type="submit"
               size="xl"
               block
@@ -95,14 +100,15 @@
               :disabled="!isFormValid"
             />
           </UForm>
-        </div>
+          </div>
 
-        <!-- Prévisualisation à droite -->
-        <div class="hidden lg:block h-full">
-          <Preview 
-            :user-profile="store.userProfile"
-            :workspace="store.workspace"
-          />
+          <!-- Prévisualisation à droite -->
+          <div class="hidden lg:block h-full">
+            <Preview 
+              :user-profile="store.userProfile"
+              :workspace="store.workspace"
+            />
+          </div>
         </div>
       </div>
     </div>

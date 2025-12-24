@@ -145,11 +145,11 @@ Remove-Item -Recurse -Force .nuxt, node_modules/.cache
 
 ## 📄 Licence
 
-Ce projet est privé et appartient à WINK.
+Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
 
 ## 👥 Auteur
 
-**benit-authentic**
+**Bénit EDOUH-SEWA** (@benit-authentic)
 
 ---
 

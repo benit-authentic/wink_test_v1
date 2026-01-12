@@ -1,6 +1,19 @@
+<div align="center">
+
 # 🚀 WINK - Inscription Entreprise
 
 Interface d'inscription en plusieurs étapes pour la création de comptes entreprise WINK, développée avec Nuxt 4 et Nuxt UI.
+
+[![Nuxt](https://img.shields.io/badge/Nuxt-4.2.1-00DC82?style=for-the-badge&logo=nuxt.js&logoColor=white)](https://nuxt.com/)
+[![Vue.js](https://img.shields.io/badge/Vue.js-3.5-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Nuxt UI](https://img.shields.io/badge/Nuxt_UI-4.1-00DC82?style=for-the-badge&logo=nuxt.js&logoColor=white)](https://ui.nuxt.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Pinia](https://img.shields.io/badge/Pinia-3.0-FFC121?style=for-the-badge&logo=pinia&logoColor=white)](https://pinia.vuejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+[![i18n](https://img.shields.io/badge/i18n-FR%20%7C%20EN-blue?style=for-the-badge)](https://i18n.nuxtjs.org/)
+
+</div>
 
 ## ✨ Fonctionnalités
 
@@ -143,14 +156,35 @@ Remove-Item -Recurse -Force .nuxt, node_modules/.cache
 - Getters : initiales utilisateur, présence photo/logo
 - Actions : mise à jour, suppression
 
+---
+
 ## 📄 Licence
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+Ce projet est sous licence **MIT** - voir le fichier [LICENSE](./LICENSE) pour plus de détails.
 
-## 👥 Auteur
-
-**Bénit EDOUH-SEWA** (@benit-authentic)
+### En résumé
+- ✅ Libre d'utiliser, modifier et distribuer
+- ✅ Usage commercial autorisé  
+- ✅ Aucune garantie fournie
+- ⚠️ Obligation de conserver le copyright
 
 ---
 
-*Développé avec ❤️ en utilisant Nuxt 4 et Nuxt UI*
+## 👨‍💻 Auteur
+
+**Bénit EDOUH-SEWA**  
+*Développeur Full-Stack Web & Mobile*
+
+- 🌐 GitHub: [@benit-authentic](https://github.com/benit-authentic)  
+- 💼 LinkedIn: [Bénit EDOUH-SEWA](https://linkedin.com/in/bénit-edouh-sewa-797b14268)  
+- 📧 Email: [benitedouhsewa@gmail.com](mailto:benitedouhsewa@gmail.com)
+
+---
+
+<div align="center">
+
+**© 2025 • BBA - Bénit Boss Authentic**
+
+*Made with ❤️ using Nuxt + TypeScript + Nuxt UI*
+
+</div>
